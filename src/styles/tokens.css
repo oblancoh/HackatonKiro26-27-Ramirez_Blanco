@@ -1,13 +1,22 @@
 :root {
-  --color-fondo: #faf8f5;
-  --color-texto: #1c1917;
-  --color-primario: #b91c1c;
+  --color-fondo: #f6f8f9;
+  --color-texto: #132a33;
+  --color-primario: #26687a;
   --color-primario-texto: #ffffff;
-  --color-borde: #57534e;
+  --color-cabecera: #85bfd0;
+  --color-cabecera-texto: #132a33;
+  --color-cta: #f2b238;
+  --color-cta-hover: #e09f24;
+  --color-cta-texto: #132a33;
+  --color-positivo: #5e6b3c;
+  --color-positivo-texto: #ffffff;
+  --color-borde: #d5e2e6;
   --color-superficie: #ffffff;
-  --color-banner-fondo: #fef3c7;
-  --color-banner-texto: #1c1917;
-  --color-foco: #1c1917;
+  --color-banner-fondo: #26687a;
+  --color-banner-texto: #ffffff;
+  --color-foco: #132a33;
+  --radio-tarjeta: 12px;
+  --sombra-tarjeta: 0 8px 24px rgba(19, 42, 51, 0.08);
   --grosor-foco: 3px;
   --area-minima: 44px;
 }

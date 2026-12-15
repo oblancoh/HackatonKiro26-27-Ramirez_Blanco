@@ -6,6 +6,7 @@ import { formatearCentimos, formatearDinero, formatearFecha } from '../utils/for
 import Campo from './Campo.jsx';
 import DonacionForm from './DonacionForm.jsx';
 import CertificadoPrint from './CertificadoPrint.jsx';
+import ImpactDashboard from './ImpactDashboard.jsx';
 
 export default function DonacionesPanel({ onSelectCertificado }) {
   const { donantes, donaciones } = useAppState();
@@ -30,6 +31,7 @@ export default function DonacionesPanel({ onSelectCertificado }) {
   return (
     <section aria-labelledby="titulo-donaciones">
       <h2 id="titulo-donaciones">Donaciones</h2>
+      <ImpactDashboard donaciones={donaciones} />
       <DonacionForm />
       <h3>Histórico de donaciones</h3>
       <Campo id="dnc-filtro" etiqueta="Filtrar por donante">

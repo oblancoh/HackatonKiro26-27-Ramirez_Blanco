@@ -21,6 +21,7 @@ const TIPOS = { fisica: 'Persona física (IRPF)', juridica: 'Empresa / Persona j
 const euro = (n) =>
   new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
 const decimal = (n) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(n);
+const nombreDonante = (donante) => donante?.nombreRazonSocial ?? donante?.nombre ?? '';
 
 function calcularIrpf(importe, recurrente) {
   const base = Math.min(importe, 250);
@@ -99,10 +100,17 @@ const estilos = `
 
 /**
  * Props:
- * - donantes: [{ id, nombre, nif, tipo? }]
+ * - entidad: datos identificativos de la entidad declarante.
+ * - donantes: [{ id, nombreRazonSocial|nombre, nif, tipo? }]
  * - donaciones: [{ donanteId, fecha, importe, ... }]
+ * - acciones: acciones del contexto, usadas para anunciar la descarga.
  */
-export default function SimuladorIrpf({ donantes = [], donaciones = [] }) {
+export default function SimuladorIrpf({
+  entidad = null,
+  donantes = [],
+  donaciones = [],
+  acciones,
+}) {
   const [donanteId, setDonanteId] = useState('');
   const [ejercicio, setEjercicio] = useState(EJERCICIO_SIMULACION);
   const [importeTexto, setImporteTexto] = useState('');
@@ -135,7 +143,15 @@ export default function SimuladorIrpf({ donantes = [], donaciones = [] }) {
   const porcentajeHacienda = resultado ? Math.round((resultado.deduccion / importe) * 100) : 0;
   const porcentajeBolsillo = 100 - porcentajeHacienda;
 
-  const filas182 = useMemo(() => generarFilas182(donantes, donaciones, EJERCICIOS_182), [donantes, donaciones]);
+  const filas182 = useMemo(() => {
+    const filas = generarFilas182(
+      donantes.map((d) => ({ ...d, nombre: nombreDonante(d) })),
+      donaciones,
+      EJERCICIOS_182,
+    );
+    if (!entidad?.nif) return filas;
+    return filas.map((fila) => ({ ...fila, nifDeclarante: entidad.nif }));
+  }, [entidad?.nif, donantes, donaciones]);
   const semaforo = useMemo(() => evaluarSemaforo(filas182), [filas182]);
 
   const etiquetaSemaforo = {
@@ -149,6 +165,10 @@ export default function SimuladorIrpf({ donantes = [], donaciones = [] }) {
     setDonanteId(e.target.value);
     setImporteTexto('');
     setTipoElegido('');
+  };
+  const descargarModelo182 = () => {
+    descargarCsv(filas182, 'modelo182.csv');
+    acciones?.anunciar?.('Modelo 182 descargado en formato CSV');
   };
 
   return (
@@ -165,7 +185,7 @@ export default function SimuladorIrpf({ donantes = [], donaciones = [] }) {
               <option value="">Introducir datos manualmente</option>
               {donantes.map((d) => (
                 <option key={d.id} value={String(d.id)}>
-                  {d.nombre} ({enmascararNif(d.nif)})
+                  {nombreDonante(d)} ({enmascararNif(d.nif)})
                 </option>
               ))}
             </select>
@@ -333,7 +353,7 @@ export default function SimuladorIrpf({ donantes = [], donaciones = [] }) {
         <button
           type="button"
           className="si-btn"
-          onClick={() => descargarCsv(filas182, 'modelo182.csv')}
+          onClick={descargarModelo182}
           disabled={filas182.length === 0}
         >
           Descargar CSV Modelo 182

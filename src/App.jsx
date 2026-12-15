@@ -6,6 +6,8 @@ import FooterLegal from './components/FooterLegal.jsx';
 import EntidadPanel from './components/EntidadPanel.jsx';
 import DonantesPanel from './components/DonantesPanel.jsx';
 import DonacionesPanel from './components/DonacionesPanel.jsx';
+import CertificadoPrint from './components/CertificadoPrint.jsx';
+import SimuladorIrpf from './components/SimuladorIrpf.jsx';
 import { useAppState } from './context/AppStateContext.jsx';
 
 export const CLAVE_PESTANA = 'atrapavientos.pestana';
@@ -20,28 +22,36 @@ function pestanaInicial() {
   return PESTANAS[0].id;
 }
 
-function contenidoPanel(p) {
+function contenidoPanel(p, contexto) {
   if (p.id === 'entidad') return <EntidadPanel />;
   if (p.id === 'donantes') return <DonantesPanel />;
   if (p.id === 'donaciones') return <DonacionesPanel />;
-  return <PanelProvisional titulo={p.titulo} />;
-}
-
-/** Contenido provisional de los paneles pendientes (tareas 4 y 5). */
-function PanelProvisional({ titulo }) {
-  const { donantes, donaciones } = useAppState();
-  return (
-    <>
-      <h2>{titulo}</h2>
-      <p>
-        Datos cargados: {donantes.length} donantes y {donaciones.length} donaciones.
-      </p>
-    </>
-  );
+  if (p.id === 'certificados') {
+    return (
+      <CertificadoPrint
+        entidad={contexto.entidad}
+        donantes={contexto.donantes}
+        donaciones={contexto.donaciones}
+        acciones={contexto.acciones}
+      />
+    );
+  }
+  if (p.id === 'fiscal') {
+    return (
+      <SimuladorIrpf
+        entidad={contexto.entidad}
+        donantes={contexto.donantes}
+        donaciones={contexto.donaciones}
+        acciones={contexto.acciones}
+      />
+    );
+  }
+  return null;
 }
 
 export default function App() {
   const [activa, setActiva] = useState(pestanaInicial);
+  const contexto = useAppState();
 
   function seleccionar(id) {
     setActiva(id);
@@ -61,7 +71,25 @@ export default function App() {
         Entorno de demostración: todos los datos son sintéticos
       </div>
       <header className="cabecera">
-        <h1>Gestión de donaciones · Asociación Cultural Atrapavientos</h1>
+        <div className="brand-banderin">
+          <svg
+            className="brand-simbolo"
+            viewBox="0 0 88 64"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon points="4,10 42,31 20,39" fill="#26687A" />
+            <polygon points="22,6 42,31 50,11" fill="#85BFD0" />
+            <polygon points="50,11 84,4 60,31" fill="#26687A" />
+            <polygon points="42,31 84,4 65,46" fill="#85BFD0" />
+            <polygon points="42,31 65,46 43,54" fill="#26687A" />
+            <polygon points="43,54 28,62 34,39" fill="#85BFD0" />
+          </svg>
+          <div className="brand-texto">
+            <h1>atrapavientos</h1>
+            <p>Gestión de mecenazgo · Ley 49/2002</p>
+          </div>
+        </div>
         <HighContrastToggle />
       </header>
       <TabNav activa={activa} onSeleccionar={seleccionar} />
@@ -75,7 +103,7 @@ export default function App() {
             hidden={p.id !== activa}
             className="panel"
           >
-            {p.id === activa && contenidoPanel(p)}
+            {p.id === activa && contenidoPanel(p, contexto)}
           </div>
         ))}
       </main>

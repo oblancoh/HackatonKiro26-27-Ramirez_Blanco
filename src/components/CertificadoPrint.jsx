@@ -17,6 +17,7 @@ const formatoFechaLarga = (f) => {
 };
 
 const hoyISO = () => new Date().toISOString().slice(0, 10);
+const nombreDonante = (donante) => donante?.nombreRazonSocial ?? donante?.nombre;
 
 const estilos = `
 .cp-root, .cp-root * { box-sizing: border-box; }
@@ -56,19 +57,30 @@ const estilos = `
 
 /**
  * Props:
+ * - entidad: datos identificativos de la entidad beneficiaria.
  * - donacion: donación a certificar (opcional). Si llega, no se muestra el selector.
  * - donaciones: lista para el selector cuando no llega `donacion`.
  * - donantes: lista de donantes {id, nombre, nif, domicilio|domicilioFiscal}.
  * - donante: donante de la donación (opcional; tiene prioridad sobre la búsqueda en `donantes`).
  * - fechaExpedicion: fecha de expedición (ISO). Por defecto, hoy.
+ * - acciones: acciones del contexto, usadas para anunciar la impresión.
  */
 export default function CertificadoPrint({
+  entidad = null,
   donacion = null,
   donaciones = [],
   donantes = [],
   donante = null,
   fechaExpedicion,
+  acciones,
 }) {
+  const datosEntidad = {
+    nombre: entidad?.denominacion ?? entidad?.nombre ?? ENTIDAD.nombre,
+    nif: entidad?.nif ?? ENTIDAD.nif,
+    domicilio: entidad?.domicilioFiscal ?? entidad?.domicilio ?? ENTIDAD.domicilio,
+    lugar: entidad?.localidad ?? ENTIDAD.lugar,
+    fines: entidad?.finesInteresGeneral,
+  };
   const [seleccionId, setSeleccionId] = useState('');
 
   const donantePorId = useMemo(() => {
@@ -96,6 +108,10 @@ export default function CertificadoPrint({
   const expedicion = fechaExpedicion || hoyISO();
   const domicilioDonante = donanteActual?.domicilioFiscal ?? donanteActual?.domicilio ?? '';
   const faltanDatos = actual && (!donanteActual || !donanteActual.nif || !domicilioDonante);
+  const imprimir = () => {
+    acciones?.anunciar?.('Abierto el diálogo de impresión del certificado');
+    window.print();
+  };
 
   return (
     <section className="cp-root" aria-labelledby="cp-titulo">
@@ -117,7 +133,7 @@ export default function CertificadoPrint({
                 const dn = donantePorId.get(String(d.donanteId));
                 return (
                   <option key={clave(d, i)} value={clave(d, i)}>
-                    {formatoFechaLarga(d.fecha)} · {dn?.nombre ?? 'Donante desconocido'} · {formatoEuro(d.importe)}
+                    {formatoFechaLarga(d.fecha)} · {nombreDonante(dn) ?? 'Donante desconocido'} · {formatoEuro(d.importe)}
                   </option>
                 );
               })}
@@ -128,7 +144,7 @@ export default function CertificadoPrint({
         <button
           type="button"
           className="cp-btn"
-          onClick={() => window.print()}
+          onClick={imprimir}
           disabled={!actual}
         >
           Imprimir / Guardar PDF
@@ -158,11 +174,11 @@ export default function CertificadoPrint({
           <h3>Entidad beneficiaria</h3>
           <dl>
             <dt>Denominación</dt>
-            <dd>{ENTIDAD.nombre}</dd>
+            <dd>{datosEntidad.nombre}</dd>
             <dt>NIF</dt>
-            <dd>{ENTIDAD.nif}</dd>
+            <dd>{datosEntidad.nif}</dd>
             <dt>Domicilio</dt>
-            <dd>{ENTIDAD.domicilio}</dd>
+            <dd>{datosEntidad.domicilio}</dd>
           </dl>
           <p>
             La entidad beneficiaria está incluida entre las entidades reguladas en el artículo 16
@@ -172,7 +188,7 @@ export default function CertificadoPrint({
           <h3>Donante</h3>
           <dl>
             <dt>Nombre / razón social</dt>
-            <dd>{donanteActual?.nombre ?? '—'}</dd>
+            <dd>{nombreDonante(donanteActual) ?? '—'}</dd>
             <dt>NIF</dt>
             <dd>{donanteActual?.nif ?? '—'}</dd>
             <dt>Domicilio fiscal</dt>
@@ -204,7 +220,7 @@ export default function CertificadoPrint({
           <h3>Destino</h3>
           <p>
             La entidad destinará la donación al cumplimiento de sus fines estatutarios de interés
-            general: el fomento de la lectura, las becas y los talleres de escritura creativa.
+            general{datosEntidad.fines ? `: ${datosEntidad.fines}.` : ': el fomento de la lectura, las becas y los talleres de escritura creativa.'}
           </p>
 
           <h3>Carácter de la donación</h3>
@@ -214,11 +230,11 @@ export default function CertificadoPrint({
           </p>
 
           <p className="cp-lugar-fecha">
-            En {ENTIDAD.lugar}, a {formatoFechaLarga(expedicion)}.
+            En {datosEntidad.lugar}, a {formatoFechaLarga(expedicion)}.
           </p>
 
           <div className="cp-firma">
-            <p>Por {ENTIDAD.nombre} (NIF {ENTIDAD.nif})</p>
+            <p>Por {datosEntidad.nombre} (NIF {datosEntidad.nif})</p>
             <div className="cp-firma-espacio" aria-hidden="true" />
             <p>Firma y sello</p>
           </div>
