@@ -20,9 +20,9 @@ function pestanaInicial() {
   return PESTANAS[0].id;
 }
 
-function contenidoPanel(p) {
+function contenidoPanel(p, donaciones) {
   if (p.id === 'entidad') return <EntidadPanel />;
-  if (p.id === 'donantes') return <DonantesPanel />;
+  if (p.id === 'donantes') return <DonantesPanel donaciones={donaciones} />;
   if (p.id === 'donaciones') return <DonacionesPanel />;
   return <PanelProvisional titulo={p.titulo} />;
 }
@@ -42,6 +42,7 @@ function PanelProvisional({ titulo }) {
 
 export default function App() {
   const [activa, setActiva] = useState(pestanaInicial);
+  const { donaciones } = useAppState();
 
   function seleccionar(id) {
     setActiva(id);
@@ -75,7 +76,7 @@ export default function App() {
             hidden={p.id !== activa}
             className="panel"
           >
-            {p.id === activa && contenidoPanel(p)}
+            {p.id === activa && contenidoPanel(p, donaciones)}
           </div>
         ))}
       </main>

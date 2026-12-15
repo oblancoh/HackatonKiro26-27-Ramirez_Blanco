@@ -1,11 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useAppState } from '../context/AppStateContext.jsx';
 
-const ENTIDAD = {
-  nombre: 'Asociación Cultural Atrapavientos - Demo',
-  nif: 'G99000001',
-  domicilio: 'Apartado de Correos 17, 50080 Zaragoza',
-  lugar: 'Zaragoza',
-};
+const LUGAR_EXPEDICION = 'Zaragoza';
+const FINES_POR_DEFECTO = 'el fomento de la lectura, las becas y los talleres de escritura creativa';
+const VACIO = '—';
+
+// Datos de la entidad tomados del contexto de la aplicación (Estado.entidad).
+function datosEntidad(entidad) {
+  const limpio = (v) => String(v ?? '').trim();
+  return {
+    nombre: limpio(entidad?.denominacion) || VACIO,
+    nif: limpio(entidad?.nif) || VACIO,
+    domicilio: limpio(entidad?.domicilioFiscal) || VACIO,
+    // Se integra en mitad de frase: minúscula inicial y sin punto final.
+    fines: limpio(entidad?.finesInteresGeneral).replace(/\.+$/, '').replace(/^./, (c) => c.toLowerCase()),
+    representante: limpio(entidad?.representanteLegal),
+    lugar: LUGAR_EXPEDICION,
+  };
+}
 
 const formatoEuro = (n) =>
   new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
@@ -69,6 +81,8 @@ export default function CertificadoPrint({
   donante = null,
   fechaExpedicion,
 }) {
+  const { entidad } = useAppState();
+  const ENTIDAD = useMemo(() => datosEntidad(entidad), [entidad]);
   const [seleccionId, setSeleccionId] = useState('');
 
   const donantePorId = useMemo(() => {
@@ -117,7 +131,7 @@ export default function CertificadoPrint({
                 const dn = donantePorId.get(String(d.donanteId));
                 return (
                   <option key={clave(d, i)} value={clave(d, i)}>
-                    {formatoFechaLarga(d.fecha)} · {dn?.nombre ?? 'Donante desconocido'} · {formatoEuro(d.importe)}
+                    {formatoFechaLarga(d.fecha)} · {dn?.nombre ?? dn?.nombreRazonSocial ?? 'Donante desconocido'} · {formatoEuro(d.importe)}
                   </option>
                 );
               })}
@@ -204,7 +218,7 @@ export default function CertificadoPrint({
           <h3>Destino</h3>
           <p>
             La entidad destinará la donación al cumplimiento de sus fines estatutarios de interés
-            general: el fomento de la lectura, las becas y los talleres de escritura creativa.
+            general: {ENTIDAD.fines || FINES_POR_DEFECTO}.
           </p>
 
           <h3>Carácter de la donación</h3>
@@ -220,6 +234,7 @@ export default function CertificadoPrint({
           <div className="cp-firma">
             <p>Por {ENTIDAD.nombre} (NIF {ENTIDAD.nif})</p>
             <div className="cp-firma-espacio" aria-hidden="true" />
+            {ENTIDAD.representante && <p>Fdo.: {ENTIDAD.representante}</p>}
             <p>Firma y sello</p>
           </div>
         </article>
