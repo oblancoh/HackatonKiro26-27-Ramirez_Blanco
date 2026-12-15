@@ -5,14 +5,27 @@ import { filtrarHistorico, resumenHistorico } from '../utils/donaciones.js';
 import { formatearCentimos, formatearDinero, formatearFecha } from '../utils/formato.js';
 import Campo from './Campo.jsx';
 import DonacionForm from './DonacionForm.jsx';
+import CertificadoPrint from './CertificadoPrint.jsx';
 
-export default function DonacionesPanel() {
+export default function DonacionesPanel({ onSelectCertificado }) {
   const { donantes, donaciones } = useAppState();
   const [filtro, setFiltro] = useState('todos');
+  const [certificadoId, setCertificadoId] = useState(null);
 
   const vista = filtrarHistorico(donaciones, filtro);
   const { cantidad, totalCentimos } = resumenHistorico(vista);
   const donantePorId = new Map(donantes.map((d) => [d.id, d]));
+  const donacionCert = donaciones.find((d) => d.id === certificadoId) ?? null;
+  const donanteCert = donacionCert ? donantePorId.get(donacionCert.donanteId) : null;
+  // CertificadoPrint espera {nombre, nif, domicilioFiscal}.
+  const donanteCertificado = donanteCert
+    ? { ...donanteCert, nombre: donanteCert.nombreRazonSocial }
+    : null;
+
+  function verCertificado(d) {
+    setCertificadoId(d.id);
+    if (onSelectCertificado) onSelectCertificado(d);
+  }
 
   return (
     <section aria-labelledby="titulo-donaciones">
@@ -48,6 +61,7 @@ export default function DonacionesPanel() {
               <th scope="col">Importe</th>
               <th scope="col">Forma de pago</th>
               <th scope="col">Proyecto</th>
+              <th scope="col">Certificado</th>
             </tr>
           </thead>
           <tbody>
@@ -65,11 +79,24 @@ export default function DonacionesPanel() {
                   <td data-label="Importe">{formatearDinero(d.importe)}</td>
                   <td data-label="Forma de pago">{d.formaPago}</td>
                   <td data-label="Proyecto">{d.proyecto}</td>
+                  <td data-label="Certificado">
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => verCertificado(d)}
+                      aria-label={`Ver certificado de ${donante?.nombreRazonSocial ?? d.donanteId}, ${formatearDinero(d.importe)}, ${formatearFecha(d.fecha)}`}
+                    >
+                      Ver certificado
+                    </button>
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+      )}
+      {donacionCert && (
+        <CertificadoPrint donacion={donacionCert} donante={donanteCertificado} donantes={donantes} />
       )}
     </section>
   );
