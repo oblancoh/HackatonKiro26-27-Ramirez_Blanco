@@ -240,3 +240,67 @@ main:focus {
     font-weight: 600;
   }
 }
+
+/* ---- Pie legal y modales ---- */
+.pie-legal {
+  padding: 1rem;
+  border-top: 2px solid var(--color-borde);
+}
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.7);
+}
+.modal {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1rem;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 3px solid var(--color-borde);
+  border-radius: 8px;
+}
+.modal h2:focus {
+  outline: var(--grosor-foco) solid var(--color-foco);
+}
+.modal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ---- Responsive 320 px ---- */
+img,
+table,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+.btn,
+.tab,
+button,
+a.btn {
+  min-height: var(--area-minima);
+  min-width: var(--area-minima);
+}
+input[type='checkbox'] {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+@media (max-width: 639px) {
+  .tabla-responsive td {
+    overflow-wrap: anywhere;
+  }
+  .tabla-responsive td .btn {
+    margin: 0.25rem 0;
+  }
+}

@@ -1,6 +1,9 @@
 import { useAppState } from '../context/AppStateContext.jsx';
 import { enmascararNIF } from '../utils/nif.js';
+import { useState } from 'react';
 import DonanteForm from './DonanteForm.jsx';
+import Modal from './Modal.jsx';
+import { descargarJSON, exportarDonanteJSON, nombreFicheroDonante } from '../utils/arco.js';
 
 const fechaCorta = (iso) => {
   const f = new Date(iso);
@@ -8,7 +11,20 @@ const fechaCorta = (iso) => {
 };
 
 export default function DonantesPanel() {
-  const { donantes } = useAppState();
+  const { estado, donantes, donaciones, acciones } = useAppState();
+  const [aSuprimir, setASuprimir] = useState(null);
+
+  function exportar(d) {
+    descargarJSON(nombreFicheroDonante(d.id), exportarDonanteJSON(estado, d.id));
+    acciones.anunciar(`Datos de ${d.nombreRazonSocial} exportados en ${nombreFicheroDonante(d.id)}`);
+  }
+
+  function confirmarSupresion() {
+    const d = aSuprimir;
+    acciones.eliminarDonante(d.id);
+    setASuprimir(null);
+    acciones.anunciar(`Donante ${d.nombreRazonSocial} y sus donaciones asociadas eliminados`);
+  }
   return (
     <section aria-labelledby="titulo-donantes">
       <h2 id="titulo-donantes">Donantes</h2>
@@ -29,6 +45,7 @@ export default function DonantesPanel() {
               <th scope="col">Periodicidad</th>
               <th scope="col">Consentimiento</th>
               <th scope="col">Versión de política</th>
+              <th scope="col">Derechos ARCO</th>
             </tr>
           </thead>
           <tbody>
@@ -50,10 +67,43 @@ export default function DonantesPanel() {
                   )}
                 </td>
                 <td data-label="Versión de política">{d.rgpd?.versionPolitica ?? ''}</td>
+                <td data-label="Derechos ARCO">
+                  <button type="button" className="btn" aria-label={`Exportar datos (JSON) de ${d.nombreRazonSocial}`}
+                    onClick={() => exportar(d)}
+                  >
+                    Exportar datos (JSON)
+                  </button>{' '}
+                  <button type="button" className="btn" aria-label={`Suprimir donante ${d.nombreRazonSocial}`}
+                    onClick={() => setASuprimir(d)}
+                  >
+                    Suprimir donante
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+      )}
+      {aSuprimir && (
+        <Modal
+          titulo="Suprimir donante"
+          onCerrar={() => setASuprimir(null)}
+          etiquetaCerrar="Cancelar"
+          acciones={
+            <button type="button" className="btn" onClick={confirmarSupresion}>
+              Confirmar supresión
+            </button>
+          }
+        >
+          <p>
+            Se eliminará a {aSuprimir.nombreRazonSocial} y sus{' '}
+            {donaciones.filter((x) => x.donanteId === aSuprimir.id).length} donaciones asociadas.
+          </p>
+          <p>
+            Atención: la normativa fiscal obliga a conservar los justificantes de donaciones. La
+            supresión no se puede deshacer.
+          </p>
+        </Modal>
       )}
     </section>
   );

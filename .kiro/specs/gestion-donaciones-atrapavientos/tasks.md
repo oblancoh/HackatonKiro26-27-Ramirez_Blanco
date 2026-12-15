@@ -47,7 +47,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad: P26, P27, P28, P29, P30.
   - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9_
 
-- [ ] 6. Implementar el pie legal RGPD con modales, los derechos ARCO por donante y el ajuste responsive a 320px
+- [x] 6. Implementar el pie legal RGPD con modales, los derechos ARCO por donante y el ajuste responsive a 320px
   - Construir `Modal.jsx` accesible (`role="dialog"`, `aria-modal`, foco atrapado, cierre con Escape y devolución del foco) y reutilizarlo para confirmaciones.
   - Construir `FooterLegal.jsx` presente en todas las vistas con los modales de Aviso Legal y Política de Privacidad (textos orientativos; responsable, finalidad, base jurídica, conservación, destinatarios, derechos y versión de política).
   - Añadir el `Gestor_Derechos_ARCO` en el listado de donantes: botones con nombre accesible para "Exportar datos (JSON)" (descarga `donante_<id>.json` con el donante y sus donaciones) y "Suprimir donante" (modal de confirmación, eliminación de donante y donaciones asociadas, cancelación sin cambios y anuncio por `aria-live`).

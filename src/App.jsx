@@ -2,6 +2,7 @@ import { useState } from 'react';
 import TabNav, { PESTANAS } from './components/TabNav.jsx';
 import HighContrastToggle from './components/HighContrastToggle.jsx';
 import LiveRegion from './components/LiveRegion.jsx';
+import FooterLegal from './components/FooterLegal.jsx';
 import EntidadPanel from './components/EntidadPanel.jsx';
 import DonantesPanel from './components/DonantesPanel.jsx';
 import DonacionesPanel from './components/DonacionesPanel.jsx';
@@ -78,6 +79,7 @@ export default function App() {
           </div>
         ))}
       </main>
+      <FooterLegal />
       <LiveRegion />
     </>
   );
