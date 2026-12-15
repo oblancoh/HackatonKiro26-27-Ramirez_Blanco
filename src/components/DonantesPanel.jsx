@@ -3,6 +3,7 @@ import { enmascararNIF } from '../utils/nif.js';
 import { useState } from 'react';
 import DonanteForm from './DonanteForm.jsx';
 import Modal from './Modal.jsx';
+import EstanteriaLateral from './EstanteriaLateral.jsx';
 import { descargarJSON, exportarDonanteJSON, nombreFicheroDonante } from '../utils/arco.js';
 
 const fechaCorta = (iso) => {
@@ -10,8 +11,20 @@ const fechaCorta = (iso) => {
   return Number.isNaN(f.getTime()) ? '' : f.toLocaleDateString('es-ES');
 };
 
-export default function DonantesPanel() {
-  const { estado, donantes, donaciones, acciones } = useAppState();
+// Disposición de dos columnas en escritorio; en móvil la estantería queda debajo.
+const estilosLayout = `
+.dnt-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.dnt-principal, .dnt-lateral { min-width: 0; }
+@media (min-width: 1024px) {
+  .dnt-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dnt-principal { grid-column: span 8; }
+  .dnt-lateral { grid-column: span 4; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+}
+`;
+
+export default function DonantesPanel({ donaciones: donacionesProp }) {
+  const { estado, donantes, donaciones: donacionesContexto, acciones } = useAppState();
+  const donaciones = donacionesProp ?? donacionesContexto;
   const [aSuprimir, setASuprimir] = useState(null);
 
   function exportar(d) {
@@ -27,6 +40,9 @@ export default function DonantesPanel() {
   }
   return (
     <section aria-labelledby="titulo-donantes">
+      <style>{estilosLayout}</style>
+      <div className="dnt-layout">
+      <div className="dnt-principal">
       <h2 id="titulo-donantes">Donantes</h2>
       <DonanteForm />
       <h3>Listado de donantes</h3>
@@ -84,6 +100,11 @@ export default function DonantesPanel() {
           </tbody>
         </table>
       )}
+      </div>
+      <aside className="dnt-lateral" aria-label="Estantería de libros desbloqueados">
+        <EstanteriaLateral donantes={donantes} donaciones={donaciones} />
+      </aside>
+      </div>
       {aSuprimir && (
         <Modal
           titulo="Suprimir donante"
