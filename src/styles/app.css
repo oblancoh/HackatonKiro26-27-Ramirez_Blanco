@@ -119,3 +119,188 @@ main:focus {
 .panel[hidden] {
   display: none;
 }
+
+/* ---- Formularios ---- */
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.campo input[type='text'],
+.campo input[type='email'],
+.campo select,
+.campo textarea {
+  width: 100%;
+  max-width: 40rem;
+  min-height: var(--area-minima);
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.campo-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.campo-check label {
+  display: inline;
+  font-weight: 400;
+}
+
+.campo-check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+}
+
+.ayuda {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.error-campo {
+  margin: 0.25rem 0 0;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+[data-high-contrast='true'] .error-campo {
+  color: #ff9999;
+}
+
+[aria-invalid='true'] {
+  border-color: #991b1b !important;
+}
+
+.confirmacion {
+  font-weight: 600;
+}
+
+.indicador-ley {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.rgpd {
+  margin: 1rem 0;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.tabla-responsive {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-responsive th,
+.tabla-responsive td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+@media (max-width: 639px) {
+  .tabla-responsive thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .tabla-responsive,
+  .tabla-responsive tbody,
+  .tabla-responsive tr,
+  .tabla-responsive td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-responsive tr {
+    margin-bottom: 1rem;
+    border: 2px solid var(--color-borde);
+    border-radius: 6px;
+  }
+
+  .tabla-responsive td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+  }
+}
+
+/* ---- Pie legal y modales ---- */
+.pie-legal {
+  padding: 1rem;
+  border-top: 2px solid var(--color-borde);
+}
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.7);
+}
+.modal {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1rem;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 3px solid var(--color-borde);
+  border-radius: 8px;
+}
+.modal h2:focus {
+  outline: var(--grosor-foco) solid var(--color-foco);
+}
+.modal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ---- Responsive 320 px ---- */
+img,
+table,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+.btn,
+.tab,
+button,
+a.btn {
+  min-height: var(--area-minima);
+  min-width: var(--area-minima);
+}
+input[type='checkbox'] {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+@media (max-width: 639px) {
+  .tabla-responsive td {
+    overflow-wrap: anywhere;
+  }
+  .tabla-responsive td .btn {
+    margin: 0.25rem 0;
+  }
+}

@@ -16,7 +16,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad de persistencia y navegación: P1, P2, P3, P4, P5.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.10, 4.1, 4.3, 4.4_
 
-- [ ] 2. Implementar la ficha de la entidad y la gestión de donantes con validación de NIF y consentimiento RGPD
+- [x] 2. Implementar la ficha de la entidad y la gestión de donantes con validación de NIF y consentimiento RGPD
   - Implementar `src/utils/nif.js`: `normalizarNIF`, `validarDNI`, `validarNIE`, `validarCIF`, `validarNIF` y `enmascararNIF`.
   - Construir `EntidadPanel.jsx` con los campos editables de la entidad, validación de obligatorios y de formato de NIF de persona jurídica, indicador de acogida a la Ley 49/2002 y confirmación por `aria-live`.
   - Construir `DonanteForm.jsx` y `DonantesPanel.jsx`: alta con validación de NIF, provincia y obligatorios, control de NIF duplicado, `id` consecutivo `DON-NNN`, casilla de consentimiento desmarcada por defecto con información básica y enlace a privacidad, y registro de `rgpd` (fecha ISO 8601 y versión).
@@ -24,7 +24,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad: P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16.
   - _Requirements: 3.8, 3.9, 3.11, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 3. Implementar el registro de donaciones puntuales y periódicas con histórico filtrable
+- [x] 3. Implementar el registro de donaciones puntuales y periódicas con histórico filtrable
   - Implementar `src/utils/donaciones.js`: `proyectosDisponibles`, `siguienteIdDonacion`, `generarCuotas`, `validarImporte`, `validarFechaNoFutura`; y `src/utils/formato.js` para dinero `es-ES` y fechas `dd/mm/aaaa`.
   - Construir `DonacionForm.jsx`: selección de donante existente, fecha, importe, forma de pago, proyecto y tipo puntual/periódica; validación de importe y fecha; creación con `ejercicio` e `irrevocable: true`, `id` `CERT-AAAA-NNN`, generación de cuotas y actualización de la periodicidad del donante.
   - Construir `DonacionesPanel.jsx`: histórico ordenado por fecha descendente con NIF enmascarado, filtro por donante y "Todos", contador y suma de importes, y mensaje de vacío.
@@ -47,7 +47,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad: P26, P27, P28, P29, P30.
   - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9_
 
-- [ ] 6. Implementar el pie legal RGPD con modales, los derechos ARCO por donante y el ajuste responsive a 320px
+- [x] 6. Implementar el pie legal RGPD con modales, los derechos ARCO por donante y el ajuste responsive a 320px
   - Construir `Modal.jsx` accesible (`role="dialog"`, `aria-modal`, foco atrapado, cierre con Escape y devolución del foco) y reutilizarlo para confirmaciones.
   - Construir `FooterLegal.jsx` presente en todas las vistas con los modales de Aviso Legal y Política de Privacidad (textos orientativos; responsable, finalidad, base jurídica, conservación, destinatarios, derechos y versión de política).
   - Añadir el `Gestor_Derechos_ARCO` en el listado de donantes: botones con nombre accesible para "Exportar datos (JSON)" (descarga `donante_<id>.json` con el donante y sus donaciones) y "Suprimir donante" (modal de confirmación, eliminación de donante y donaciones asociadas, cancelación sin cambios y anuncio por `aria-live`).
