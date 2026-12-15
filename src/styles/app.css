@@ -119,3 +119,124 @@ main:focus {
 .panel[hidden] {
   display: none;
 }
+
+/* ---- Formularios ---- */
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.campo input[type='text'],
+.campo input[type='email'],
+.campo select,
+.campo textarea {
+  width: 100%;
+  max-width: 40rem;
+  min-height: var(--area-minima);
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.campo-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.campo-check label {
+  display: inline;
+  font-weight: 400;
+}
+
+.campo-check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+}
+
+.ayuda {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.error-campo {
+  margin: 0.25rem 0 0;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+[data-high-contrast='true'] .error-campo {
+  color: #ff9999;
+}
+
+[aria-invalid='true'] {
+  border-color: #991b1b !important;
+}
+
+.confirmacion {
+  font-weight: 600;
+}
+
+.indicador-ley {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.rgpd {
+  margin: 1rem 0;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.tabla-responsive {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-responsive th,
+.tabla-responsive td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+@media (max-width: 639px) {
+  .tabla-responsive thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .tabla-responsive,
+  .tabla-responsive tbody,
+  .tabla-responsive tr,
+  .tabla-responsive td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-responsive tr {
+    margin-bottom: 1rem;
+    border: 2px solid var(--color-borde);
+    border-radius: 6px;
+  }
+
+  .tabla-responsive td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+  }
+}

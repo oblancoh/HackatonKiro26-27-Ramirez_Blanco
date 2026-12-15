@@ -16,7 +16,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad de persistencia y navegación: P1, P2, P3, P4, P5.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.10, 4.1, 4.3, 4.4_
 
-- [ ] 2. Implementar la ficha de la entidad y la gestión de donantes con validación de NIF y consentimiento RGPD
+- [x] 2. Implementar la ficha de la entidad y la gestión de donantes con validación de NIF y consentimiento RGPD
   - Implementar `src/utils/nif.js`: `normalizarNIF`, `validarDNI`, `validarNIE`, `validarCIF`, `validarNIF` y `enmascararNIF`.
   - Construir `EntidadPanel.jsx` con los campos editables de la entidad, validación de obligatorios y de formato de NIF de persona jurídica, indicador de acogida a la Ley 49/2002 y confirmación por `aria-live`.
   - Construir `DonanteForm.jsx` y `DonantesPanel.jsx`: alta con validación de NIF, provincia y obligatorios, control de NIF duplicado, `id` consecutivo `DON-NNN`, casilla de consentimiento desmarcada por defecto con información básica y enlace a privacidad, y registro de `rgpd` (fecha ISO 8601 y versión).
