@@ -12,6 +12,18 @@
         "chatSessionId": "sess_42c985a4-2652-499e-ba9c-837cd3e5c6e4",
         "timestamp": 1797328533946
       }
+    ],
+    "3. Implementar el registro de donaciones puntuales y periódicas con histórico filtrable": [
+      {
+        "executionId": "f8c0c504-9890-47de-99b6-dc346a0742b1",
+        "chatSessionId": "sess_42c985a4-2652-499e-ba9c-837cd3e5c6e4",
+        "timestamp": 1797328620544
+      },
+      {
+        "executionId": "f8c0c504-9890-47de-99b6-dc346a0742b1",
+        "chatSessionId": "sess_42c985a4-2652-499e-ba9c-837cd3e5c6e4",
+        "timestamp": 1797328963563
+      }
     ]
   }
 }

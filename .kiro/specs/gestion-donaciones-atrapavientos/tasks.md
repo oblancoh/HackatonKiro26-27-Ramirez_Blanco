@@ -24,7 +24,7 @@ Plan de implementación en 6 tareas para la aplicación de gestión de donacione
   - Escribir pruebas de propiedad: P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16.
   - _Requirements: 3.8, 3.9, 3.11, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 3. Implementar el registro de donaciones puntuales y periódicas con histórico filtrable
+- [x] 3. Implementar el registro de donaciones puntuales y periódicas con histórico filtrable
   - Implementar `src/utils/donaciones.js`: `proyectosDisponibles`, `siguienteIdDonacion`, `generarCuotas`, `validarImporte`, `validarFechaNoFutura`; y `src/utils/formato.js` para dinero `es-ES` y fechas `dd/mm/aaaa`.
   - Construir `DonacionForm.jsx`: selección de donante existente, fecha, importe, forma de pago, proyecto y tipo puntual/periódica; validación de importe y fecha; creación con `ejercicio` e `irrevocable: true`, `id` `CERT-AAAA-NNN`, generación de cuotas y actualización de la periodicidad del donante.
   - Construir `DonacionesPanel.jsx`: histórico ordenado por fecha descendente con NIF enmascarado, filtro por donante y "Todos", contador y suma de importes, y mensaje de vacío.

@@ -4,6 +4,7 @@ import HighContrastToggle from './components/HighContrastToggle.jsx';
 import LiveRegion from './components/LiveRegion.jsx';
 import EntidadPanel from './components/EntidadPanel.jsx';
 import DonantesPanel from './components/DonantesPanel.jsx';
+import DonacionesPanel from './components/DonacionesPanel.jsx';
 import { useAppState } from './context/AppStateContext.jsx';
 
 export const CLAVE_PESTANA = 'atrapavientos.pestana';
@@ -21,10 +22,11 @@ function pestanaInicial() {
 function contenidoPanel(p) {
   if (p.id === 'entidad') return <EntidadPanel />;
   if (p.id === 'donantes') return <DonantesPanel />;
+  if (p.id === 'donaciones') return <DonacionesPanel />;
   return <PanelProvisional titulo={p.titulo} />;
 }
 
-/** Contenido provisional de los paneles pendientes (tareas 3 a 5). */
+/** Contenido provisional de los paneles pendientes (tareas 4 y 5). */
 function PanelProvisional({ titulo }) {
   const { donantes, donaciones } = useAppState();
   return (
