@@ -1,0 +1,22 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .skip-link,
+  .banner-demo,
+  .cabecera .btn,
+  .tablist,
+  .sr-only,
+  footer,
+  form,
+  button {
+    display: none !important;
+  }
+}

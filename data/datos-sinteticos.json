@@ -1,0 +1,170 @@
+{
+  "entidad": {
+    "denominacion": "Asociación Cultural Atrapavientos (Entorno Demo)",
+    "nif": "G99000001",
+    "domicilioFiscal": "Calle Ficticia de la Lectura, 14, 50001 Zaragoza",
+    "acogidaLey49_2002": true,
+    "articuloMecenazgo": "Artículo 16 de la Ley 49/2002, de 23 de diciembre",
+    "finesInteresGeneral": "Fomento de la lectura, la escritura creativa y la difusión de la Literatura Infantil y Juvenil",
+    "representanteLegal": "Dirección de Gestión (Demo)"
+  },
+  "donantes": [
+    {
+      "id": "DON-001",
+      "tipo": "fisica",
+      "nombreRazonSocial": "Elena Marco Benedí",
+      "nif": "00000001R",
+      "domicilioFiscal": "Paseo de la Independencia, 22, 50004 Zaragoza",
+      "codigoProvincia": "50",
+      "email": "elena.demo@ejemplo.es",
+      "periodicidad": "anual",
+      "rgpd": {
+        "consentimientoAceptado": true,
+        "fechaConsentimiento": "2024-02-10T10:15:00Z",
+        "versionPolitica": "v1.0-demo"
+      }
+    },
+    {
+      "id": "DON-002",
+      "tipo": "fisica",
+      "nombreRazonSocial": "Carlos Sanz Gracia",
+      "nif": "00000002W",
+      "domicilioFiscal": "Calle Mayor, 8, 50300 Calatayud (Zaragoza)",
+      "codigoProvincia": "50",
+      "email": "carlos.demo@ejemplo.es",
+      "periodicidad": "puntual",
+      "rgpd": {
+        "consentimientoAceptado": true,
+        "fechaConsentimiento": "2026-03-18T17:40:00Z",
+        "versionPolitica": "v1.0-demo"
+      }
+    },
+    {
+      "id": "DON-003",
+      "tipo": "fisica",
+      "nombreRazonSocial": "Lucía Pueyo Giménez",
+      "nif": "00000003A",
+      "domicilioFiscal": "Avenida de Goya, 45, 50006 Zaragoza",
+      "codigoProvincia": "50",
+      "email": "lucia.demo@ejemplo.es",
+      "periodicidad": "mensual",
+      "rgpd": {
+        "consentimientoAceptado": true,
+        "fechaConsentimiento": "2025-01-12T09:05:00Z",
+        "versionPolitica": "v1.0-demo"
+      }
+    },
+    {
+      "id": "DON-004",
+      "tipo": "juridica",
+      "nombreRazonSocial": "Librería Horizonte Aragón S.L. (Demo)",
+      "nif": "B99000002",
+      "domicilioFiscal": "Polígono Industrial Cogullada, Nave 4, 50014 Zaragoza",
+      "codigoProvincia": "50",
+      "email": "administracion@horizonte-demo.es",
+      "periodicidad": "anual",
+      "rgpd": {
+        "consentimientoAceptado": true,
+        "fechaConsentimiento": "2025-11-03T12:00:00Z",
+        "versionPolitica": "v1.0-demo"
+      }
+    },
+    {
+      "id": "DON-005",
+      "tipo": "fisica",
+      "nombreRazonSocial": "Javier Lázaro Torralba",
+      "nif": "00000004G",
+      "domicilioFiscal": "Plaza del Pilar, 3, 50003 Zaragoza",
+      "codigoProvincia": "50",
+      "email": "javier.demo@ejemplo.es",
+      "periodicidad": "puntual",
+      "rgpd": {
+        "consentimientoAceptado": true,
+        "fechaConsentimiento": "2026-09-22T18:20:00Z",
+        "versionPolitica": "v1.0-demo"
+      }
+    }
+  ],
+  "donaciones": [
+    {
+      "id": "CERT-2024-001",
+      "donanteId": "DON-001",
+      "ejercicio": 2024,
+      "fecha": "2024-02-10",
+      "importe": 300.00,
+      "formaPago": "Transferencia bancaria",
+      "proyecto": "Libros que Importan (LQI)",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2025-001",
+      "donanteId": "DON-001",
+      "ejercicio": 2025,
+      "fecha": "2025-02-12",
+      "importe": 350.00,
+      "formaPago": "Transferencia bancaria",
+      "proyecto": "Libros que Importan (LQI)",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2026-001",
+      "donanteId": "DON-001",
+      "ejercicio": 2026,
+      "fecha": "2026-02-15",
+      "importe": 400.00,
+      "formaPago": "Transferencia bancaria",
+      "proyecto": "Libros que Importan (LQI)",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2026-002",
+      "donanteId": "DON-002",
+      "ejercicio": 2026,
+      "fecha": "2026-03-18",
+      "importe": 500.00,
+      "formaPago": "Tarjeta bancaria",
+      "proyecto": "Talleres de Literatura Infantil y Juvenil",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2025-002",
+      "donanteId": "DON-003",
+      "ejercicio": 2025,
+      "fecha": "2025-06-15",
+      "importe": 120.00,
+      "formaPago": "Domiciliación bancaria (SEPA)",
+      "proyecto": "Pasaporte Creativo y Fomento Lector",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2026-003",
+      "donanteId": "DON-003",
+      "ejercicio": 2026,
+      "fecha": "2026-06-15",
+      "importe": 180.00,
+      "formaPago": "Domiciliación bancaria (SEPA)",
+      "proyecto": "Pasaporte Creativo y Fomento Lector",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2026-004",
+      "donanteId": "DON-004",
+      "ejercicio": 2026,
+      "fecha": "2026-05-10",
+      "importe": 1200.00,
+      "formaPago": "Transferencia bancaria",
+      "proyecto": "Fondo General de Mecenazgo",
+      "irrevocable": true
+    },
+    {
+      "id": "CERT-2026-005",
+      "donanteId": "DON-005",
+      "ejercicio": 2026,
+      "fecha": "2026-09-22",
+      "importe": 100.00,
+      "formaPago": "Bizum solidario",
+      "proyecto": "Libros que Importan (LQI)",
+      "irrevocable": true
+    }
+  ]
+}
